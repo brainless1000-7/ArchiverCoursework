@@ -1,0 +1,38 @@
+@startuml
+!include _style.iuml
+skinparam defaultFontSize 14
+hide footbox
+
+actor "Користувач А" as U
+participant "Вікно\nзастосунку А" as UI
+participant "Мережевий\nмодуль А" as A
+participant "Мережевий\nмодуль Б" as B
+participant "Вікно\nзастосунку Б" as UIB
+actor "Користувач Б" as UB
+
+B -> A : оголошення\n(ім'я, порт)
+A --> UI : вузол Б
+U -> UI : архів,\nвузол Б
+UI -> A : надіслати
+activate A
+A -> A : SHA-256
+A -> B : заголовок:\nім'я, розмір,\nSHA-256
+A -> B : дані
+activate B
+loop поки не прийнято всі байти
+  B -> B : записати\nфрагмент,\nоновити хеш
+end
+alt хеш збігся
+  B -> B : зберегти\nархів
+  B --> A : підтвердження
+  B -> UIB : отримано
+  UIB --> UB : відкрити?
+else хеш не збігся
+  B -> B : видалити\nфайл
+  B --> A : відмова
+end
+deactivate B
+A --> UI : результат
+deactivate A
+UI --> U : результат
+@enduml

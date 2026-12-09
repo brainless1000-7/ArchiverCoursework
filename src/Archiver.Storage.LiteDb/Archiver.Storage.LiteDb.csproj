@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Шар зберігання: реалізація репозиторіїв прикладного шару на вбудованій БД LiteDB. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Archiver.Storage.LiteDb</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="LiteDB" Version="5.0.21" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Archiver.Application\Archiver.Application.csproj" />
+  </ItemGroup>
+</Project>

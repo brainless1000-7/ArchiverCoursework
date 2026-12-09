@@ -1,0 +1,47 @@
+@startuml
+!include _style.iuml
+left to right direction
+skinparam defaultFontSize 21
+skinparam ranksep 18
+skinparam nodesep 12
+skinparam usecase {
+  BorderColor black
+}
+
+actor "Користувач" as User
+actor "Інший вузол\nмережі" as Peer
+
+rectangle "Архіватор" {
+  usecase "Створити архів" as Create
+  usecase "Відкрити архів" as Open
+  usecase "Тестувати архів\nна пошкодження" as Test
+  usecase "Зібрати томи" as Merge
+  usecase "Переглянути журнал\nоперацій" as History
+  usecase "Надіслати архів\nвузлу мережі" as Send
+  usecase "Перевірити\nконтрольну\nсуму" as Checksum
+
+  usecase "Розбити архів\nна томи" as Split
+  usecase "Додати файли" as Add
+  usecase "Видалити файли" as Remove
+  usecase "Розпакувати\nархів" as Extract
+  usecase "Редагувати\nметадані" as Meta
+  usecase "Отримати архів\nвід вузла" as Receive
+}
+
+User --> Create
+User --> Open
+User --> Test
+User --> Merge
+User --> History
+User --> Send
+
+Create <.. Split : <<extend>>
+Open <.. Add : <<extend>>
+Open <.. Remove : <<extend>>
+Open <.. Extract : <<extend>>
+Open <.. Meta : <<extend>>
+Send ..> Checksum : <<include>>
+Checksum <.. Receive : <<include>>
+Receive <-- Peer
+Send --> Peer
+@enduml

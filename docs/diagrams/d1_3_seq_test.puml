@@ -1,0 +1,41 @@
+@startuml
+!include _style.iuml
+skinparam defaultFontSize 14
+hide footbox
+
+actor "Користувач" as U
+participant "Вікно\nзастосунку" as UI
+participant "Ядро\nархіватора" as Core
+participant "Контрольні\nсуми" as Sum
+participant "Модуль\nформату" as Fmt
+participant "Утиліта\nRAR / ACE" as Ext
+database "Журнал\nоперацій" as Log
+
+U -> UI : архів, алгоритм,\nеталон
+UI -> Core : перевірити\nархів
+activate Core
+Core -> Sum : обчислити\nхеш
+Sum --> Core : хеш
+Core -> Core : визначити\nформат
+Core -> Fmt : тестувати\nвміст
+activate Fmt
+alt формат RAR або ACE
+  Fmt -> Ext : тест
+  Ext --> Fmt : результат
+else формат ZIP або TAR.GZ
+  loop для кожного запису
+    Fmt -> Fmt : розпакувати\nв пам'ять,\nзвірити CRC
+  end
+end
+alt заголовок справний
+  Fmt --> Core : звіт
+else заголовок пошкоджено
+  Fmt --> Core : критична\nпомилка
+end
+deactivate Fmt
+Core -> Core : порівняти\nз еталоном
+Core -> Log : запис\nрезультату
+Core --> UI : хеш і звіт
+deactivate Core
+UI --> U : звіт
+@enduml

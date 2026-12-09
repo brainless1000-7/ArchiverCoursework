@@ -1,0 +1,14 @@
+skinparam dpi 200
+skinparam backgroundColor white
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName "Liberation Sans"
+skinparam defaultFontSize 14
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam roundCorner 4
+skinparam ArrowThickness 1
+skinparam SequenceMessageAlignment left
+skinparam ParticipantPadding 6
+skinparam BoxPadding 4
+hide circle

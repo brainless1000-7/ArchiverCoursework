@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Прикладний шар: сценарії використання (фасад), порти (інтерфейси) для інфраструктури,
+       вибір обробника формату, стратегії стиснення, контрольні суми та робота з томами. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Archiver.Application</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Archiver.Domain\Archiver.Domain.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Archiver.Tests" />
+  </ItemGroup>
+</Project>

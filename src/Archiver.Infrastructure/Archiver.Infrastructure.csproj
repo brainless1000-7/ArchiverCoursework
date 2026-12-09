@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Інфраструктурний шар: реалізації портів прикладного шару — обробники форматів,
+       адаптери зовнішніх утиліт RAR/UnACE, алгоритми хешування, файлова система, мережа P2P. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Archiver.Infrastructure</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Archiver.Application\Archiver.Application.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Archiver.Tests" />
+  </ItemGroup>
+</Project>

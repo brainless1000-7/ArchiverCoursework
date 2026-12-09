@@ -1,0 +1,29 @@
+@startuml
+!include _style.iuml
+skinparam defaultFontSize 15
+skinparam nodesep 20
+skinparam ranksep 45
+
+package "Рівень представлення" as P {
+  rectangle "Archiver.App\n(WPF: вікна XAML,\nдіалоги, складання)" as App
+  rectangle "Archiver.Presentation\n(моделі представлення,\nкоманди)" as Pres
+}
+package "Прикладний рівень" as A {
+  rectangle "Archiver.Application\n(фасад, порти, творці\nобробників, стратегії,\nконтрольні суми, томи)" as Appl
+}
+package "Рівень домену" as D {
+  rectangle "Archiver.Domain\n(моделі архіву, дерево\nфайлів, відвідувачі,\nбезпека шляхів)" as Dom
+}
+package "Рівень інфраструктури" as I {
+  rectangle "Archiver.Infrastructure\n(ZIP, TAR.GZ, адаптери\nRAR/UnACE, хешування,\nP2P, файлова система)" as Infra
+  rectangle "Archiver.Storage.LiteDb\n(репозиторії\nна LiteDB)" as Store
+}
+
+App ..> Pres
+App ..> Infra : складання
+App ..> Store : складання
+Pres ..> Appl
+Appl ..> Dom
+Infra ..> Appl : реалізує\nпорти
+Store ..> Appl : реалізує\nпорти
+@enduml

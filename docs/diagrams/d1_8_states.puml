@@ -1,0 +1,30 @@
+@startuml
+!include _style.iuml
+skinparam defaultFontSize 15
+hide empty description
+
+state "Ініціалізація" as Init : налаштування, БД,\nмережевий вузол
+state "Очікування" as Idle : перегляд архіву
+state "Виконання операції" as Busy {
+  state "Аналіз файлів" as Analyze
+  state "Пакування /\nзміна вмісту" as Pack
+  state "Розбиття\nна томи" as Split
+  state "Розпакування" as Extract
+  state "Перевірка\nцілісності" as Test
+  state "Передавання\nв мережі" as Net
+  Analyze --> Pack
+  Pack --> Split : [задано\nрозмір тому]
+}
+state "Обробка помилки" as Err : видалення тимчасових\nфайлів, повідомлення
+
+[*] --> Init
+Init --> Idle
+Idle --> Analyze : створити /\nдодати
+Idle --> Extract : розпакувати
+Idle --> Test : тестувати
+Idle --> Net : надіслати /\nз'єднання
+Busy --> Idle : завершено
+Busy --> Err : помилка /\nскасування
+Err --> Idle : повідомлення\nзакрито
+Idle --> [*] : вихід
+@enduml

@@ -1,0 +1,33 @@
+@startuml
+!include _style.iuml
+skinparam defaultFontSize 15
+skinparam componentStyle uml2
+
+component "Інтерфейс\nкористувача" as UI
+component "Керування\nопераціями" as Core
+component "Обробка\nформатів" as Formats
+component "Контроль\nцілісності" as Integrity
+component "Робота\nз томами" as Volumes
+component "Мережевий\nобмін" as Net
+component "Зберігання\nданих" as Store
+component "Зовнішні утиліти\nRAR, UnACE" as Ext
+database "Файл БД" as Db
+
+interface "Операції\nз архівами" as IOps
+interface "Обробник\nформату" as IFmt
+interface "Сховище" as IStore
+
+Core - IOps
+UI ..> IOps
+Formats - IFmt
+Core ..> IFmt
+Store - IStore
+Core ..> IStore
+Core ..> Integrity
+Core ..> Volumes
+Core ..> Net
+Formats ..> Ext
+Volumes ..> Integrity
+Net ..> Integrity
+Store ..> Db
+@enduml

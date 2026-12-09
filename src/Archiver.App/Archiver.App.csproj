@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Рівень представлення (WPF): вікна XAML, реалізація діалогів і точка складання застосунку.
+       Збирається на Windows у Visual Studio 2022 17.14+ / Visual Studio 2026 або командою dotnet build. -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <RootNamespace>Archiver.App</RootNamespace>
+    <AssemblyName>ArchiverApp</AssemblyName>
+    <RuntimeIdentifiers>win-x64;win-x86</RuntimeIdentifiers>
+    <Title>Архіватор</Title>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Archiver.Presentation\Archiver.Presentation.csproj" />
+    <ProjectReference Include="..\Archiver.Infrastructure\Archiver.Infrastructure.csproj" />
+    <ProjectReference Include="..\Archiver.Storage.LiteDb\Archiver.Storage.LiteDb.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Update="appsettings.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

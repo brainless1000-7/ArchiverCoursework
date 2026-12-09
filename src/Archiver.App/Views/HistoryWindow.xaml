@@ -1,0 +1,31 @@
+<Window x:Class="Archiver.App.Views.HistoryWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Журнал операцій" Width="900" Height="500" MinWidth="640" MinHeight="300"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False">
+    <DockPanel Margin="10">
+        <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button Content="Оновити" Command="{Binding RefreshCommand}" />
+            <Button Content="Закрити" IsCancel="True" IsDefault="True" />
+        </StackPanel>
+        <DataGrid ItemsSource="{Binding Records}" AutoGenerateColumns="False" IsReadOnly="True" HeadersVisibility="Column" Margin="4">
+            <DataGrid.RowStyle>
+                <Style TargetType="DataGridRow">
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding Success}" Value="False">
+                            <Setter Property="Foreground" Value="#B00020" />
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </DataGrid.RowStyle>
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Час" Binding="{Binding Time}" Width="140" />
+                <DataGridTextColumn Header="Операція" Binding="{Binding Operation}" Width="130" />
+                <DataGridTextColumn Header="Файл" Binding="{Binding Archive}" Width="160" />
+                <DataGridTextColumn Header="Результат" Binding="{Binding Result}" Width="80" />
+                <DataGridTextColumn Header="Тривалість" Binding="{Binding Duration}" Width="80" />
+                <DataGridTextColumn Header="Деталі" Binding="{Binding Details}" Width="*" />
+            </DataGrid.Columns>
+        </DataGrid>
+    </DockPanel>
+</Window>

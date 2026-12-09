@@ -1,0 +1,52 @@
+@startuml
+!include _style.iuml
+skinparam defaultFontSize 15
+hide empty members
+left to right direction
+skinparam nodesep 8
+
+interface ICompressionStrategy <<interface>> {
+  +Id, DisplayName
+  +LevelForEntry(path, size)
+  +StreamLevel
+  +RarSwitches
+}
+class AdaptiveStrategy
+class StoreStrategy
+class FastStrategy
+class MaximumStrategy
+class CompressionStrategyCatalog {
+  +All
+  +Get(id)
+}
+class ZipArchiveHandler
+class TarGzArchiveHandler
+class RarArchiveAdapter
+
+interface IChecksumAlgorithm <<interface>> {
+  +Name
+  +ComputeAsync(stream, progress, ct)
+}
+class Crc32Algorithm
+class Md5Algorithm
+class Sha256Algorithm
+class ChecksumService {
+  +ComputeFileAsync(path, alg)
+  +VerifyFileAsync(path, alg, expected)
+  +ReadExpectedFromFile(…)
+}
+
+AdaptiveStrategy ..|> ICompressionStrategy
+StoreStrategy ..|> ICompressionStrategy
+FastStrategy ..|> ICompressionStrategy
+MaximumStrategy ..|> ICompressionStrategy
+CompressionStrategyCatalog o--> "1..*" ICompressionStrategy
+ZipArchiveHandler ..> ICompressionStrategy : LevelForEntry
+TarGzArchiveHandler ..> ICompressionStrategy : StreamLevel
+RarArchiveAdapter ..> ICompressionStrategy : RarSwitches
+
+Crc32Algorithm ..|> IChecksumAlgorithm
+Md5Algorithm ..|> IChecksumAlgorithm
+Sha256Algorithm ..|> IChecksumAlgorithm
+ChecksumService o--> "1..*" IChecksumAlgorithm
+@enduml

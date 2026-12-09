@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Шар представлення без залежності від WPF: моделі представлення (MVVM), команди, контракти діалогів.
+       Завдяки цьому логіку вікон можна тестувати без графічного інтерфейсу. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Archiver.Presentation</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Archiver.Application\Archiver.Application.csproj" />
+  </ItemGroup>
+</Project>

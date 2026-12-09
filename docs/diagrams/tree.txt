@@ -1,0 +1,42 @@
+Archiver.sln
+├─ src/                        — вихідний код (за шарами архітектури)
+│  ├─ Archiver.Domain/            — рівень домену
+│  │  ├─ Archives/
+│  │  ├─ Errors/
+│  │  ├─ FileTree/
+│  │  ├─ History/
+│  │  ├─ Network/
+│  │  └─ Security/
+│  ├─ Archiver.Application/       — прикладний рівень
+│  │  ├─ Abstractions/
+│  │  ├─ Checksums/
+│  │  ├─ Compression/
+│  │  ├─ Facade/
+│  │  ├─ Formats/
+│  │  ├─ Settings/
+│  │  └─ Volumes/
+│  ├─ Archiver.Infrastructure/    — рівень інфраструктури
+│  │  ├─ FileSystem/
+│  │  ├─ Formats/ (Zip, TarGz, Rar, Ace, Common)
+│  │  ├─ Hashing/
+│  │  ├─ Network/
+│  │  ├─ Processes/
+│  │  └─ Settings/
+│  ├─ Archiver.Storage.LiteDb/    — зберігання даних (LiteDB)
+│  ├─ Archiver.Presentation/      — моделі представлення (MVVM)
+│  │  ├─ Mvvm/
+│  │  ├─ Services/
+│  │  └─ ViewModels/
+│  └─ Archiver.App/               — застосунок WPF
+│     ├─ Converters/
+│     ├─ Services/
+│     └─ Views/
+├─ tests/                      — тести
+│  └─ Archiver.Tests/
+│     ├─ Fakes/
+│     ├─ Framework/
+│     └─ Tests/
+└─ build/                      — публікація та інсталятор
+   ├─ installer.iss
+   └─ publish.ps1
+README.md

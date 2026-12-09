@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Модульні та інтеграційні тести ядра, адаптерів, P2P і моделей представлення,
+       а також вимірювання для нефункціональної вимоги NFR-01.
+       Власний мінімальний запускач тестів (без NuGet-залежностей): dotnet run -c Release -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Archiver.Tests</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Archiver.Infrastructure\Archiver.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\src\Archiver.Presentation\Archiver.Presentation.csproj" />
+  </ItemGroup>
+</Project>

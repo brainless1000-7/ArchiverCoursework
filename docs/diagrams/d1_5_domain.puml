@@ -1,0 +1,81 @@
+@startuml
+!include _style.iuml
+skinparam defaultFontSize 15
+hide empty methods
+hide circle
+
+class "Архів" as Archive {
+  шлях
+  розмір
+  дата зміни
+}
+enum "Формат" as Format {
+  ZIP
+  TAR.GZ
+  RAR
+  ACE
+}
+abstract class "Елемент архіву" as Element {
+  ім'я
+  шлях усередині архіву
+}
+class "Файл" as FileE {
+  розмір
+  стиснутий розмір
+  дата зміни
+  CRC32
+}
+class "Папка" as Folder
+class "Метадані" as Meta {
+  коментар
+  автор
+  теги
+  дата зміни
+}
+class "Том" as Volume {
+  номер
+  розмір
+  SHA-256
+}
+class "Звіт про цілісність" as Report {
+  дата перевірки
+  перевірено записів
+  критична помилка
+}
+class "Пошкоджений запис" as Bad {
+  шлях
+  причина
+}
+class "Запис журналу" as Log {
+  час
+  тип операції
+  результат
+  деталі
+  тривалість
+}
+class "Вузол мережі" as Peer {
+  назва
+  адреса
+  порт
+  останній контакт
+}
+class "Передавання" as Transfer {
+  напрям
+  час
+  SHA-256
+  підтверджено
+}
+
+Archive "*" --> "1" Format
+Archive "1" *-- "0..*" Element : містить
+Element <|-- FileE
+Element <|-- Folder
+Folder "1" o-- "0..*" Element : вкладені
+Archive "1" -- "0..1" Meta
+Archive "1" -- "0..*" Volume : розбито на
+Archive "1" -- "0..*" Report : перевірено
+Report "1" *-- "0..*" Bad
+Log "0..*" -- "0..1" Archive : стосується
+Transfer "0..*" -- "1" Archive
+Transfer "0..*" -- "1" Peer
+@enduml

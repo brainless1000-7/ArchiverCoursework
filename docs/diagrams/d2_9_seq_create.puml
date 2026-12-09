@@ -1,0 +1,33 @@
+@startuml
+!include _style.iuml
+skinparam defaultFontSize 14
+hide footbox
+
+participant ":MainView\nModel" as VM
+participant ":Archiver\nFacade" as F
+participant ":FileSystem\nSourceScanner" as S
+participant ":…Visitor" as V
+participant ":ZipArchive\nHandler" as H
+participant ":Volume\nService" as Vol
+participant ":History\nRepository" as R
+
+VM -> F : CreateArchive\nAsync(request,\nprogress, ct)
+activate F
+F -> S : Scan(paths)
+S --> F : root
+F -> V : root.Accept\n(visitor)
+V --> F : файли
+F -> H : CreateAsync(\npath, items,\nstrategy, …)
+activate H
+H -> H : тимч.\nфайл →\nзаміна
+H --> VM : progress\n.Report(%)
+H --> F
+deactivate H
+opt VolumeSizeBytes > 0
+  F -> Vol : SplitAsync\n(path, size)
+  Vol --> F : томи
+end
+F -> R : Add(record)
+F --> VM : CreateArchive\nResult
+deactivate F
+@enduml
